@@ -1,0 +1,316 @@
+{
+  "tool": {
+    "name": "dxf-laser-qa-verifier",
+    "version": "1.0.0"
+  },
+  "input": {
+    "file": "SB-180_clean.dxf",
+    "dxf_version": "AC1024",
+    "insunits": 4,
+    "insunits_name": "millimeters"
+  },
+  "parameters": {
+    "thickness_mm": 3.0,
+    "material": "steel",
+    "density_g_cm3": 7.85,
+    "stitch_tolerance_mm": 0.01,
+    "zero_length_mm": 0.05,
+    "min_hole_diameter_mm": 3.0,
+    "min_web_mm": 3.0,
+    "expected_units": "mm"
+  },
+  "summary": {
+    "status": "PASS",
+    "pass": 11,
+    "warn": 0,
+    "fail": 0,
+    "checks": 11,
+    "headline": "Ready for the laser: all checks passed."
+  },
+  "checks": [
+    {
+      "id": "units",
+      "title": "Drawing units",
+      "status": "PASS",
+      "message": "$INSUNITS = 4 (millimeters).",
+      "details": {
+        "insunits": 4,
+        "name": "millimeters",
+        "measurement": "metric"
+      },
+      "locations": []
+    },
+    {
+      "id": "layers",
+      "title": "Layer structure",
+      "status": "PASS",
+      "message": "5 layers in use: annotation: DIMS, NOTES; bend: BEND_LINES; cut: CUT_HOLES, CUT_OUTER.",
+      "details": {
+        "layers": [
+          {
+            "layer": "BEND_LINES",
+            "role": "bend",
+            "hint": "",
+            "linetype": "DASHED",
+            "entities": {
+              "LINE": 3,
+              "TEXT": 3
+            },
+            "entity_count": 6,
+            "drawn_cut_length_mm": 0.0
+          },
+          {
+            "layer": "CUT_HOLES",
+            "role": "cut",
+            "hint": "holes / inner cuts",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "CIRCLE": 6,
+              "LWPOLYLINE": 1
+            },
+            "entity_count": 7,
+            "drawn_cut_length_mm": 357.611
+          },
+          {
+            "layer": "CUT_OUTER",
+            "role": "cut",
+            "hint": "outer contour",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "LWPOLYLINE": 1
+            },
+            "entity_count": 1,
+            "drawn_cut_length_mm": 980.999
+          },
+          {
+            "layer": "DIMS",
+            "role": "annotation",
+            "hint": "",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "DIMENSION": 2
+            },
+            "entity_count": 2,
+            "drawn_cut_length_mm": 0.0
+          },
+          {
+            "layer": "NOTES",
+            "role": "annotation",
+            "hint": "",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "TEXT": 6
+            },
+            "entity_count": 6,
+            "drawn_cut_length_mm": 0.0
+          }
+        ],
+        "unclassified_geometry_layers": [],
+        "unsupported_on_cut_layers": []
+      },
+      "locations": []
+    },
+    {
+      "id": "zero_length",
+      "title": "Zero-length / degenerate entities",
+      "status": "PASS",
+      "message": "No entity shorter than 0.05 mm.",
+      "details": {
+        "threshold_mm": 0.05,
+        "entities": []
+      },
+      "locations": []
+    },
+    {
+      "id": "open_contours",
+      "title": "Open contours",
+      "status": "PASS",
+      "message": "All LINE/ARC/POLYLINE endpoints stitch within 0.01 mm; no dangling ends.",
+      "details": {
+        "tolerance_mm": 0.01,
+        "dangling_endpoints": 0,
+        "junctions": 0,
+        "open_chains": 0
+      },
+      "locations": []
+    },
+    {
+      "id": "duplicates",
+      "title": "Duplicate / overlapping entities",
+      "status": "PASS",
+      "message": "No duplicate or overlapping lines, arcs or circles.",
+      "details": {
+        "issues": [],
+        "double_burn_length_mm": 0.0
+      },
+      "locations": []
+    },
+    {
+      "id": "closed_outer",
+      "title": "Closed outer boundary",
+      "status": "PASS",
+      "message": "One closed outer contour (981.0 mm perimeter) on layer CUT_OUTER.",
+      "details": {
+        "closed_loops": 8,
+        "open_chains": 0,
+        "outer_contours": 1,
+        "uncontained_open_chains": 0,
+        "outer_layer": "CUT_OUTER"
+      },
+      "locations": []
+    },
+    {
+      "id": "self_intersection",
+      "title": "Self-intersection",
+      "status": "PASS",
+      "message": "No self-crossings in 2 polyline/stitched contour(s).",
+      "details": {
+        "contours_tested": 2,
+        "crossings": []
+      },
+      "locations": []
+    },
+    {
+      "id": "contour_crossings",
+      "title": "Contours crossing each other",
+      "status": "PASS",
+      "message": "No crossings between separate contours.",
+      "details": {
+        "crossings": []
+      },
+      "locations": []
+    },
+    {
+      "id": "min_hole_diameter",
+      "title": "Minimum hole diameter",
+      "status": "PASS",
+      "message": "All 7 holes/cut-outs ≥ 3.00 mm (smallest 9.00 mm).",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "hole_count": 7,
+        "smallest_mm": 9.0
+      },
+      "locations": []
+    },
+    {
+      "id": "hole_edge_web",
+      "title": "Hole-to-edge web",
+      "status": "PASS",
+      "message": "Smallest hole-to-edge web 14.50 mm ≥ 3.00 mm.",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "smallest_mm": 14.5
+      },
+      "locations": []
+    },
+    {
+      "id": "hole_spacing",
+      "title": "Hole-to-hole spacing",
+      "status": "PASS",
+      "message": "No two holes closer than 10 mm.",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "smallest_mm": null
+      },
+      "locations": []
+    }
+  ],
+  "metrics": {
+    "thickness_mm": 3.0,
+    "material": "steel",
+    "density_g_cm3": 7.85,
+    "outer_closed": true,
+    "bbox": {
+      "min_x": 0.0,
+      "min_y": 0.0,
+      "max_x": 249.5717,
+      "max_y": 214.7858,
+      "width_mm": 249.5717,
+      "height_mm": 214.7858
+    },
+    "gross_blank_area_mm2": 53604.463,
+    "gross_blank_mass_kg": 1.2624,
+    "cut_length_mm": 1338.61,
+    "cut_length_m": 1.3386,
+    "pierce_count": 8,
+    "double_burn_length_mm": 0.0,
+    "hole_count": 7,
+    "outer_area_mm2": 46786.336,
+    "holes_area_mm2": 1821.526,
+    "net_part_area_mm2": 44964.81,
+    "utilization_pct": 83.88,
+    "net_part_mass_kg": 1.0589,
+    "outer_perimeter_mm": 980.999,
+    "bend_line_count": 3,
+    "bend_line_length_mm": 400.0
+  },
+  "holes": [
+    {
+      "id": 1,
+      "shape": "circle",
+      "x": 59.7858,
+      "y": 20.0,
+      "size_mm": 11.0,
+      "web_to_edge_mm": 14.5,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 2,
+      "shape": "circle",
+      "x": 189.7858,
+      "y": 20.0,
+      "size_mm": 11.0,
+      "web_to_edge_mm": 14.5,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 3,
+      "shape": "circle",
+      "x": 59.7858,
+      "y": 70.0,
+      "size_mm": 11.0,
+      "web_to_edge_mm": 19.5,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 4,
+      "shape": "circle",
+      "x": 189.7858,
+      "y": 70.0,
+      "size_mm": 11.0,
+      "web_to_edge_mm": 19.5,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 5,
+      "shape": "circle",
+      "x": 69.7858,
+      "y": 169.7858,
+      "size_mm": 9.0,
+      "web_to_edge_mm": 40.5,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 6,
+      "shape": "slot/other",
+      "x": 124.7858,
+      "y": 169.7858,
+      "size_mm": 20.0,
+      "web_to_edge_mm": 35.0,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 7,
+      "shape": "circle",
+      "x": 179.7858,
+      "y": 169.7858,
+      "size_mm": 9.0,
+      "web_to_edge_mm": 40.5,
+      "layer": "CUT_HOLES"
+    }
+  ],
+  "defects": []
+}
