@@ -1,0 +1,394 @@
+{
+  "tool": {
+    "name": "dxf-laser-qa-verifier",
+    "version": "1.0.0"
+  },
+  "input": {
+    "file": "bad_sample_defects.dxf",
+    "dxf_version": "AC1024",
+    "insunits": 4,
+    "insunits_name": "millimeters"
+  },
+  "parameters": {
+    "thickness_mm": 3.0,
+    "material": "steel",
+    "density_g_cm3": 7.85,
+    "stitch_tolerance_mm": 0.01,
+    "zero_length_mm": 0.05,
+    "min_hole_diameter_mm": 3.0,
+    "min_web_mm": 3.0,
+    "expected_units": "mm"
+  },
+  "summary": {
+    "status": "FAIL",
+    "pass": 6,
+    "warn": 0,
+    "fail": 5,
+    "checks": 11,
+    "headline": "Do not cut: Zero-length / degenerate entities; Open contours; Duplicate / overlapping entities; Closed outer boundary; Minimum hole diameter."
+  },
+  "checks": [
+    {
+      "id": "units",
+      "title": "Drawing units",
+      "status": "PASS",
+      "message": "$INSUNITS = 4 (millimeters).",
+      "details": {
+        "insunits": 4,
+        "name": "millimeters",
+        "measurement": "metric"
+      },
+      "locations": []
+    },
+    {
+      "id": "layers",
+      "title": "Layer structure",
+      "status": "PASS",
+      "message": "4 layers in use: annotation: NOTES; bend: BEND_LINES; cut: CUT_HOLES, CUT_OUTER.",
+      "details": {
+        "layers": [
+          {
+            "layer": "BEND_LINES",
+            "role": "bend",
+            "hint": "",
+            "linetype": "DASHED",
+            "entities": {
+              "LINE": 1
+            },
+            "entity_count": 1,
+            "drawn_cut_length_mm": 0.0
+          },
+          {
+            "layer": "CUT_HOLES",
+            "role": "cut",
+            "hint": "holes / inner cuts",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "CIRCLE": 5,
+              "LINE": 1
+            },
+            "entity_count": 6,
+            "drawn_cut_length_mm": 86.414
+          },
+          {
+            "layer": "CUT_OUTER",
+            "role": "cut",
+            "hint": "outer contour",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "LINE": 5,
+              "ARC": 4
+            },
+            "entity_count": 9,
+            "drawn_cut_length_mm": 649.765
+          },
+          {
+            "layer": "NOTES",
+            "role": "annotation",
+            "hint": "",
+            "linetype": "CONTINUOUS",
+            "entities": {
+              "TEXT": 1
+            },
+            "entity_count": 1,
+            "drawn_cut_length_mm": 0.0
+          }
+        ],
+        "unclassified_geometry_layers": [],
+        "unsupported_on_cut_layers": []
+      },
+      "locations": []
+    },
+    {
+      "id": "zero_length",
+      "title": "Zero-length / degenerate entities",
+      "status": "FAIL",
+      "message": "1 entity(ies) shorter than 0.05 mm.",
+      "details": {
+        "threshold_mm": 0.05,
+        "entities": [
+          {
+            "type": "LINE",
+            "layer": "CUT_HOLES",
+            "handle": "9D",
+            "length_mm": 0.02,
+            "x": 120.01,
+            "y": 50.0
+          }
+        ]
+      },
+      "locations": [
+        {
+          "x": 120.01,
+          "y": 50.0,
+          "label": "zero-length LINE (0.020 mm)"
+        }
+      ]
+    },
+    {
+      "id": "open_contours",
+      "title": "Open contours",
+      "status": "FAIL",
+      "message": "2 dangling endpoint(s): 1 gap(s) (smallest 0.500 mm). Contour will not close.",
+      "details": {
+        "tolerance_mm": 0.01,
+        "dangling_endpoints": 2,
+        "junctions": 0,
+        "open_chains": 1,
+        "gaps": [
+          {
+            "gap_mm": 0.5,
+            "a": [
+              160.0,
+              91.5
+            ],
+            "b": [
+              160.0,
+              92.0
+            ],
+            "layer": "CUT_OUTER"
+          }
+        ],
+        "isolated_ends": []
+      },
+      "locations": [
+        {
+          "x": 160.0,
+          "y": 91.75,
+          "label": "open contour: gap 0.500 mm"
+        }
+      ]
+    },
+    {
+      "id": "duplicates",
+      "title": "Duplicate / overlapping entities",
+      "status": "FAIL",
+      "message": "1 duplicate/overlap group(s) (1 identical, 0 partial): 144.00 mm would be burned twice.",
+      "details": {
+        "issues": [
+          {
+            "kind": "duplicate",
+            "entities": [
+              "8F",
+              "97"
+            ],
+            "types": [
+              "LINE",
+              "LINE"
+            ],
+            "layer": "CUT_OUTER",
+            "count": 1,
+            "overlap_mm": 144.0,
+            "x": 80.0,
+            "y": 0.0
+          }
+        ],
+        "double_burn_length_mm": 144.0
+      },
+      "locations": [
+        {
+          "x": 80.0,
+          "y": 0.0,
+          "label": "duplicate LINE/LINE (144.0 mm)"
+        }
+      ]
+    },
+    {
+      "id": "closed_outer",
+      "title": "Closed outer boundary",
+      "status": "FAIL",
+      "message": "Outer boundary is not closed: 1 open chain(s) outside any closed loop. Area, mass and utilization cannot be computed.",
+      "details": {
+        "closed_loops": 5,
+        "open_chains": 1,
+        "outer_contours": 0,
+        "uncontained_open_chains": 1
+      },
+      "locations": []
+    },
+    {
+      "id": "self_intersection",
+      "title": "Self-intersection",
+      "status": "PASS",
+      "message": "No self-crossings in 1 polyline/stitched contour(s).",
+      "details": {
+        "contours_tested": 1,
+        "crossings": []
+      },
+      "locations": []
+    },
+    {
+      "id": "contour_crossings",
+      "title": "Contours crossing each other",
+      "status": "PASS",
+      "message": "No crossings between separate contours.",
+      "details": {
+        "crossings": []
+      },
+      "locations": []
+    },
+    {
+      "id": "min_hole_diameter",
+      "title": "Minimum hole diameter",
+      "status": "FAIL",
+      "message": "1 of 5 hole(s) below the 3.00 mm minimum (smallest Ø1.50 mm).",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "hole_count": 5,
+        "smallest_mm": 1.5,
+        "undersized": [
+          {
+            "id": 3,
+            "diameter_mm": 1.5,
+            "x": 80.0,
+            "y": 50.0
+          }
+        ]
+      },
+      "locations": [
+        {
+          "x": 80.0,
+          "y": 50.0,
+          "label": "undersized hole Ø1.50 < 3.00",
+          "r": 2.25
+        }
+      ]
+    },
+    {
+      "id": "hole_edge_web",
+      "title": "Hole-to-edge web",
+      "status": "PASS",
+      "message": "Smallest hole-to-edge web 16.75 mm ≥ 3.00 mm.",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "smallest_mm": 16.75
+      },
+      "locations": []
+    },
+    {
+      "id": "hole_spacing",
+      "title": "Hole-to-hole spacing",
+      "status": "PASS",
+      "message": "No two holes closer than 10 mm.",
+      "details": {
+        "min_allowed_mm": 3.0,
+        "rule": "1 x thickness (3 mm)",
+        "smallest_mm": null
+      },
+      "locations": []
+    }
+  ],
+  "metrics": {
+    "thickness_mm": 3.0,
+    "material": "steel",
+    "density_g_cm3": 7.85,
+    "outer_closed": false,
+    "bbox": {
+      "min_x": 0.0,
+      "min_y": 0.0,
+      "max_x": 160.0,
+      "max_y": 100.0,
+      "width_mm": 160.0,
+      "height_mm": 100.0
+    },
+    "gross_blank_area_mm2": 16000.0,
+    "gross_blank_mass_kg": 0.3768,
+    "cut_length_mm": 592.159,
+    "cut_length_m": 0.5922,
+    "pierce_count": 5,
+    "double_burn_length_mm": 144.0,
+    "hole_count": 5,
+    "outer_area_mm2": null,
+    "holes_area_mm2": null,
+    "net_part_area_mm2": null,
+    "utilization_pct": null,
+    "net_part_mass_kg": null,
+    "outer_perimeter_mm": null,
+    "bend_line_count": 1,
+    "bend_line_length_mm": 100.0
+  },
+  "holes": [
+    {
+      "id": 1,
+      "shape": "circle",
+      "x": 20.0,
+      "y": 20.0,
+      "size_mm": 6.5,
+      "web_to_edge_mm": 16.75,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 2,
+      "shape": "circle",
+      "x": 140.0,
+      "y": 20.0,
+      "size_mm": 6.5,
+      "web_to_edge_mm": 16.75,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 3,
+      "shape": "circle",
+      "x": 80.0,
+      "y": 50.0,
+      "size_mm": 1.5,
+      "web_to_edge_mm": 49.25,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 4,
+      "shape": "circle",
+      "x": 20.0,
+      "y": 80.0,
+      "size_mm": 6.5,
+      "web_to_edge_mm": 16.75,
+      "layer": "CUT_HOLES"
+    },
+    {
+      "id": 5,
+      "shape": "circle",
+      "x": 140.0,
+      "y": 80.0,
+      "size_mm": 6.5,
+      "web_to_edge_mm": 16.75,
+      "layer": "CUT_HOLES"
+    }
+  ],
+  "defects": [
+    {
+      "check": "zero_length",
+      "status": "FAIL",
+      "x": 120.01,
+      "y": 50.0,
+      "label": "zero-length LINE (0.020 mm)",
+      "n": 1
+    },
+    {
+      "check": "open_contours",
+      "status": "FAIL",
+      "x": 160.0,
+      "y": 91.75,
+      "label": "open contour: gap 0.500 mm",
+      "n": 2
+    },
+    {
+      "check": "duplicates",
+      "status": "FAIL",
+      "x": 80.0,
+      "y": 0.0,
+      "label": "duplicate LINE/LINE (144.0 mm)",
+      "n": 3
+    },
+    {
+      "check": "min_hole_diameter",
+      "status": "FAIL",
+      "x": 80.0,
+      "y": 50.0,
+      "label": "undersized hole Ø1.50 < 3.00",
+      "r": 2.25,
+      "n": 4
+    }
+  ]
+}
