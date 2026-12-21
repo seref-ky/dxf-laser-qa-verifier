@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dxf-laser-qa-verifier"
+version = "1.0.0"
+description = "Pre-laser DXF QA verifier and cost-metrics CLI (topology, sheet-metal DFM, cut length, pierces, mass)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["ezdxf>=1.1", "matplotlib>=3.7", "numpy>=1.24"]
+
+[project.scripts]
+dxf-qa = "dxf_qa.cli:main"
+
+[tool.setuptools]
+packages = ["dxf_qa"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
