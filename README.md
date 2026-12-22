@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue.svg)
-![Tests](https://img.shields.io/badge/tests-69%20passed-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-70%20passed-brightgreen.svg)
 ![Scope](https://img.shields.io/badge/scope-pre--laser%20DXF%20QA%20%2B%20cost%20metrics-informational.svg)
 
 **Catch the DXF defects that ruin a laser job *before* the sheet is on the bed.**
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 python -m dxf_qa examples/SB-180_clean.dxf --out-dir out --thickness 3.0 --material steel
 python -m dxf_qa examples/bad_sample_defects.dxf --out-dir out_bad          # exit code 1: FAIL
-python -m pytest -v                                                          # 69 tests
+python -m pytest -v                                                          # 70 tests
 ```
 
 Optional: `pip install -e .` gives you a `dxf-qa` command.
@@ -141,7 +141,7 @@ print(an.report["summary"]["status"], an.metrics["cut_length_mm"], an.metrics["p
 dxf_qa/            extract.py (DXF -> segments) · topology.py (duplicates, stitching, loops, nesting)
                    checks.py · analyze.py (metrics) · report.py · preview.py · cli.py
 examples/          SB-180_clean.dxf · generate_bad_sample.py · bad_sample_defects.dxf · output/ (real reports)
-tests/             69 pytest cases: clean part, bad part, duplicates, open loops, length/area/mass math, DFM, CLI outputs
+tests/             70 pytest cases: clean part, bad part, duplicates, open loops, length/area/mass math, DFM, CLI outputs
 ```
 
 ## Limits (read before trusting a number)
